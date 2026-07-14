@@ -1,0 +1,78 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="mail"],
+input[type="url"],
+input[type="password"],
+textarea,
+button {
+    appearance: none;
+}
+
+:root {
+    --transition-delay: 0.5s;
+    --button-width: 4rem;
+    --stick-width: 1.5pt;
+    --color-main: hotpink;
+    --color-alter: white;
+}
+
+.example-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.circular-button {
+    border-radius: 50%;
+    width: var(--button-width);
+    aspect-ratio: 1;
+    background-color: var(--color-main);
+    box-shadow: 4pt 4pt 10pt -3pt var(--color-main);
+}
+
+.transitioning-button {
+    --stick-gap: calc(0.1 * var(--button-width));
+    border: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--stick-gap);
+}
+
+.transitioning-button:active {
+    transform: scale(0.98);
+}
+
+.stick {
+    width: min(calc(var(--button-width) * 0.7), 70%);
+    background-color: var(--color-alter);
+    border: var(--stick-width) solid var(--color-alter);
+    transition: transform var(--transition-delay);
+}
+
+.transitioning-button:hover .stick.top {
+    transform:
+        translateY(calc(var(--stick-gap) + 2 * var(--stick-width)))
+        rotate(45deg);
+    transition: transform var(--transition-delay);
+}
+
+.transitioning-button:hover .stick.mid {
+    transform: scaleX(0);
+    transition: scale var(--transition-delay);
+}
+
+.transitioning-button:hover .stick.bottom {
+    transform:
+        translateY(calc(-1 * (var(--stick-gap) + 2 * var(--stick-width))))
+        rotate(-45deg);
+    transition: transform var(--transition-delay);
+}
