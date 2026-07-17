@@ -1,0 +1,46 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="mail"],
+input[type="url"],
+input[type="password"],
+textarea,
+button {
+    appearance: none;
+}
+
+.content-wrapper {
+    padding: 5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+.iframe-wrapper {
+    border: 1pt solid gray;
+    border-radius: 4pt;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    & a {
+        text-decoration: none;
+        color: inherit;
+        font-weight: 700;
+        font-style: italic;
+    }
+}
+
+.design-frame {
+    min-width: 50ch;
+    border-radius: 4pt;
+}
