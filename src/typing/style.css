@@ -40,14 +40,17 @@ body {
 }
 
 .typewriter-content {
+    display: inline-block;
+    color: var(--clr-accent);
+    font-size: 3rem;
+}
+
+.typewriter-content[data-animated="true"] {
     --_cursor-color: var(--clr-accent);
     --_typing-animation-delay: 1.5s;
     --_blink-animation-delay: 0.5s;
-    display: inline-block;
     overflow: clip;
     max-width: 0;
-    color: var(--clr-accent);
-    font-size: 3rem;
     border-right: 1rem solid var(--_cursor-color);
     animation:
         typing var(--_typing-animation-delay, 3s) steps(40, end) alternate infinite,
