@@ -32,35 +32,28 @@ body {
 }
 
 .typewriter-container {
-    padding: 1rem;
+    padding-inline: 1rem;
     text-wrap: nowrap;
     font-weight: 800;
     font-size: 2.5rem;
     color: var(--clr-main-fg);
+    display: flex;
+    gap: 1rem;
 }
 
 .typewriter-content {
     display: inline-block;
     color: var(--clr-accent);
-    font-size: 3rem;
 }
 
 .typewriter-content[data-animated="true"] {
     --_cursor-color: var(--clr-accent);
     --_typing-animation-delay: 1.5s;
     --_blink-animation-delay: 0.5s;
-    overflow: clip;
-    max-width: 0;
+    overflow-x: hidden;
+    max-width: 100%;
     border-right: 1rem solid var(--_cursor-color);
-    animation:
-        typing var(--_typing-animation-delay, 3s) steps(40, end) alternate infinite,
-        blink var(--_blink-animation-delay, 2s) linear infinite;
-}
-
-@keyframes typing {
-    to {
-        max-width: 100%;
-    }
+    animation: blink var(--_blink-animation-delay, 2s) linear infinite;
 }
 
 @keyframes blink {
