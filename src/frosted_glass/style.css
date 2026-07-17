@@ -1,0 +1,95 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="mail"],
+input[type="url"],
+input[type="password"],
+textarea,
+button {
+    appearance: none;
+}
+
+:root {
+    --clr-body-bg: #1a1b26;
+    --clr-navbar-bg: rgba(0, 0, 0, 0.1);
+    --clr-navbar-fg: #f0f0f0;
+}
+
+body {
+    background-color: var(--clr-body-bg);
+    height: 200vh;
+}
+
+.sticky-header {
+    margin: 1rem;
+    background-color: var(--clr-navbar-bg, #1a1b26da);
+    color: var(--clr-navbar-fg, #f0f0f0);
+    position: sticky;
+    top: 1rem;
+    min-height: 120px;
+    box-shadow: 0pt 2pt 30pt -10pt rgba(100, 100, 100, 0.1);
+    border: 1pt solid rgba(0, 0, 0, 0.3);
+    border-radius: 8pt;
+}
+
+.top-navbar {
+    width: 100%;
+    padding-inline: 2rem;
+    padding-block: 1rem;
+    text-wrap: nowrap;
+    .site-header {
+        font-size: 2.5rem;
+        font-weight: 700;
+    }
+    & a {
+        text-decoration: none;
+        font-style: italic;
+        color: var(--clr-navbar-fg, #f0f0f0);
+    }
+}
+
+.backdrop {
+    position: absolute;
+    z-index: -999;
+    width: 100%;
+    height: 200%;
+    pointer-events: none;
+    border-radius: 8pt;
+    &.-frosted-effect {
+        background: linear-gradient(
+            var(--clr-navbar-bg),
+            transparent 50%
+        );
+        backdrop-filter: blur(8pt);
+        mask-image: linear-gradient(
+            to bottom,
+            black 0% 50%,
+            transparent 50% 100%
+        );
+    }
+}
+
+.menu-links-list {
+    margin-top: 0.5rem;
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.ball-container {
+    padding: 2rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    .sample-ball {
+        width: 10rem;
+        border-radius: 50%;
+        aspect-ratio: 1;
+        background-color: orangered;
+    }
+}
