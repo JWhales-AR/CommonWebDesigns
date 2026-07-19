@@ -1,0 +1,106 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="mail"],
+input[type="url"],
+input[type="password"],
+textarea,
+button {
+    appearance: none;
+}
+
+:root {
+    --clr-main-bg: #ffffff;
+}
+
+body {
+    background-color: var(--clr-main-bg);
+}
+
+.example-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.example-button {
+    --clr-button-bg: #2d2d2d;
+    --clr-button-fg: #999;
+    --clr-button-fg-alter: #0f0;
+    position: relative;
+    font-size: 1.1rem;
+    background-color: var(--clr-button-bg);
+    color: var(--clr-button-fg);
+    border: none;
+    text-transform: uppercase;
+    box-shadow: 1pt 1pt 5px gray;
+
+    &:hover {
+        color: var(--clr-button-fg-alter);
+    }
+
+    &:active {
+        --clr-button-bg: #1a1a1a;
+        --clr-button-fg-alter: #0a0;
+        box-shadow: 1pt 1pt 1px gray;
+    }
+}
+
+.rounded-button {
+    padding-block: 1rem;
+    padding-inline: 2.5rem;
+    border-radius: 32pt;
+}
+
+.glow-effect {
+    --glow-x-offset: 0;
+    --glow-y-offset: 0;
+    transition: color 0.5s;
+    overflow: hidden;
+
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: 0;
+        left: var(--glow-x-offset);
+        top: var(--glow-y-offset);
+        transform: translate(-50%, -50%);
+        width: 100px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(
+            var(--clr-button-fg-alter),
+            transparent,
+            transparent
+        );
+        opacity: 0.0;
+    }
+
+    &::after {
+        content: "";
+        z-index: 0;
+        position: absolute;
+        inset: 4px;
+        border-radius: 32pt;
+        background-color: var(--clr-button-bg);
+    }
+
+    &:hover {
+        text-shadow: 0 0 8pt var(--clr-button-fg-alter);
+        &::before {
+            opacity: 1.0;
+            transition: opacity 0.5s;
+        }
+    }
+
+    .button-text {
+        position: relative;
+        z-index: 1;
+    }
+}
