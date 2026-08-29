@@ -16,8 +16,10 @@ button {
 
 :root {
     --clr-light-100: hsl(1 0% 90%);
+    --clr-light-120: hsl(1 0% 100%);
     --clr-light-20: hsl(1 0% 70%);
     --clr-main-100: hsl(100 55% 55.5%);
+    --clr-main-130: hsl(100 65% 65.5%);
 }
 
 
@@ -33,11 +35,45 @@ body {
 
 .card {
     --_width: 300px;
-    --_shadow-style: 2pt 2pt 15pt -2pt;
+    --_shadow-style: 2pt 2pt 10pt;
     width: var(--_width);
     height: calc(1.5 * var(--_width));
-    background-color: var(--clr-main-100);
-    border: 2pt solid var(--clr-main-100);
-    box-shadow: var(--_shadow-style) var(--clr-light-20);
     border-radius: 6pt;
+    perspective: 150rem;
+}
+
+.card__inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 1s;
+    transform-style: preserve-3d;
+    border-radius: inherit;
+    box-shadow: var(--_shadow-style) var(--clr-light-20);
+}
+
+.card:hover .card__inner {
+    transform: rotateY(180deg);
+}
+
+.card__face--front,
+.card__face--back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2pt solid transparent;
+    border-radius: inherit;
+    backface-visibility: hidden;
+    display: grid;
+    place-items: center;
+}
+
+.card__face--front {
+    border-color: var(--clr-main-130);
+    background-color: var(--clr-main-100);
+}
+
+.card__face--back {
+    background-color: var(--clr-light-120);
+    transform: rotateY(180deg);
 }
