@@ -1,0 +1,43 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="mail"],
+input[type="url"],
+input[type="password"],
+textarea,
+button {
+    appearance: none;
+}
+
+:root {
+    --clr-light-100: hsl(1 0% 90%);
+    --clr-light-20: hsl(1 0% 70%);
+    --clr-main-100: hsl(100 55% 55.5%);
+}
+
+
+body {
+    background-color: var(--clr-light-100);
+}
+
+.example-container {
+    display: grid;
+    place-items: center;
+    height: 100vh;
+}
+
+.card {
+    --_width: 300px;
+    --_shadow-style: 2pt 2pt 15pt -2pt;
+    width: var(--_width);
+    height: calc(1.5 * var(--_width));
+    background-color: var(--clr-main-100);
+    border: 2pt solid var(--clr-main-100);
+    box-shadow: var(--_shadow-style) var(--clr-light-20);
+    border-radius: 6pt;
+}
